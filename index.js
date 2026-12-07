@@ -5,8 +5,10 @@ const port = 3000;
 
 app.use(morgan("combined"));
 
-app.get("/tin-tuc", (req, res) => {
-  return res.send("Hello World!");
+app.get("/", (req, res) => {
+  return res.send(`
+    <h1>Hello world!</h1>  
+  `);
 });
 
 // 127.0.0.1 - localhost
