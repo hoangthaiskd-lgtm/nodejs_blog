@@ -23,7 +23,8 @@
   "main": "src/index.js",
   "scripts": {
     "start": "nodemon --inspect src/index.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "watch": "sass --watch src/resources/scss:src/public/css"
   },
   "dependencies": {
     "express": "^5.3.0",
@@ -31,6 +32,7 @@
   },
   "devDependencies": {
     "morgan": "^1.12.1",
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "sass": "^1.108.2"
   }
 }
