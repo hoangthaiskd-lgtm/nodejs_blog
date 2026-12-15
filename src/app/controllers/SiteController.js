@@ -1,7 +1,14 @@
+const Course = require("../models/Course");
+
 class SiteController {
   // [GET] /
-  index(req, res) {
-    res.render("home");
+  async index(req, res) {
+    try {
+      const data = await Course.find({});
+      res.json(data);
+    } catch (err) {
+      res.status(400).json({ err: "ERROR!!!" });
+    }
   }
 
   // [GET] /search
