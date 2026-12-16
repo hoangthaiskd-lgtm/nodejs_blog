@@ -1,14 +1,17 @@
 const Course = require("../models/Course");
+const { multipleMongooseToObject } = require("../../util/mongoose");
 
 class SiteController {
   // [GET] /
-  async index(req, res) {
-    try {
-      const data = await Course.find({});
-      res.json(data);
-    } catch (err) {
-      res.status(400).json({ err: "ERROR!!!" });
-    }
+  index(req, res, next) {
+    Course.find({})
+      .lean()
+      .then((courses) =>
+        res.render("home", {
+          courses,
+        }),
+      )
+      .catch(next);
   }
 
   // [GET] /search
